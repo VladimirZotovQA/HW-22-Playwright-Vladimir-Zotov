@@ -13,6 +13,8 @@ export class OrderPage {
   readonly statusInput: Input;
   readonly closePopupButton: Button;
   readonly trackButton: Button;
+  readonly deliveredStatus: Locator;
+  readonly deliveredStatusDescription: Locator;
 
   constructor(page: Page) {
     this.page = page
@@ -25,6 +27,8 @@ export class OrderPage {
     this.statusInput = new Input(page, 'searchOrder-input')
     this.closePopupButton = new Button(page, 'orderSuccessfullyCreated-popup-close-button')
     this.trackButton = new Button(page, 'searchOrder-submitButton')
+    this.deliveredStatus = this.page.locator('[data-name="status-DELIVERED-active"]')
+    this.deliveredStatusDescription = this.page.locator('.status-list__description_active')
   }
 
   async getOrderId(): Promise<number> {
