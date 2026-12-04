@@ -1,9 +1,9 @@
 name: Playwright Tests
 on:
   push:
-    branches: [main, master]
+    branches: [main, master, feature/hw-22-mocks]
   pull_request:
-    branches: [main, master]
+    branches: [main, master, feature/hw-22-mocks]
 jobs:
   test:
     timeout-minutes: 60
